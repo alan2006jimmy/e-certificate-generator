@@ -1,0 +1,100 @@
+<%- include('header') %>
+
+    <div style="max-width: 1000px; margin: 40px auto; padding: 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 class="retro">Admin Dashboard</h2>
+            <a href="/admin/logout" class="btn-neon" style="font-size: 0.8em; padding: 5px 15px;">Logout</a>
+        </div>
+
+        <% if (pending && pending.length> 0) { %>
+            <div class="glass-panel" style="margin-top: 20px; border: 1px solid var(--accent);">
+                <h3>Pending Approval (<%= pending.length %>)</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 1px solid #333;">
+                            <th style="padding: 10px;">Name</th>
+                            <th style="padding: 10px;">Course</th>
+                            <th style="padding: 10px;">Date</th>
+                            <th style="padding: 10px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% pending.forEach(cert=> { %>
+                            <tr style="border-bottom: 1px solid #222;">
+                                <td style="padding: 10px;">
+                                    <%= cert.name %>
+                                </td>
+                                <td style="padding: 10px;">
+                                    <%= cert.course %>
+                                </td>
+                                <td style="padding: 10px;">
+                                    <%= cert.date %>
+                                </td>
+                                <td style="padding: 10px;">
+                                    <form action="/admin/approve/<%= cert.id %>" method="POST" style="display:inline;">
+                                        <button class="btn-neon"
+                                            style="padding: 5px 10px; font-size: 0.8em;">Approve</button>
+                                    </form>
+                                    <form action="/admin/delete/<%= cert.id %>" method="POST"
+                                        style="display:inline; margin-left: 5px;">
+                                        <button
+                                            style="background:none; border:1px solid red; color:red; padding: 5px 10px; cursor:pointer;"
+                                            onclick="return confirm('Delete permanently?')">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+            </div>
+            <% } %>
+
+                <div class="glass-panel" style="margin-top: 40px;">
+                    <h3>Issued Certificates</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                        <thead>
+                            <tr style="text-align: left; border-bottom: 1px solid #333;">
+                                <th style="padding: 10px;">ID</th>
+                                <th style="padding: 10px;">Name</th>
+                                <th style="padding: 10px;">Course</th>
+                                <th style="padding: 10px;">Status</th>
+                                <th style="padding: 10px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% issued.forEach(cert=> { %>
+                                <tr style="border-bottom: 1px solid #222;">
+                                    <td style="padding: 10px; font-family:monospace;">
+                                        <%= cert.id %>
+                                    </td>
+                                    <td style="padding: 10px;">
+                                        <%= cert.name %>
+                                    </td>
+                                    <td style="padding: 10px;">
+                                        <%= cert.course %>
+                                    </td>
+                                    <td style="padding: 10px;">
+                                        <span style="color: <%= cert.status === 'revoked' ? 'red' : 'var(--accent)' %>">
+                                            <%= cert.status %>
+                                        </span>
+                                    </td>
+                                    <td style="padding: 10px;">
+                                        <% if(cert.status !=='revoked' ) { %>
+                                            <form action="/admin/revoke/<%= cert.id %>" method="POST"
+                                                style="display:inline;">
+                                                <button
+                                                    style="background:none; border:1px solid orange; color:orange; padding: 5px 10px; cursor:pointer;"
+                                                    onclick="return confirm('Revoke this certificate?')">Revoke</button>
+                                            </form>
+                                            <% } %>
+                                                <a href="/verify/<%= cert.id %>" target="_blank"
+                                                    style="color: #fff; text-decoration: underline; margin-left: 10px;">View</a>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+    </div>
+
+    <%- include('footer') %>

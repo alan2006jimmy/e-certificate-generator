@@ -1,0 +1,71 @@
+<%- include('header') %>
+
+    <div style="max-width: 800px; margin: 40px auto; text-align: center; padding: 20px;">
+
+        <% if (cert) { %>
+            <div class="glass-panel" style="padding: 40px; border: 2px solid var(--accent);">
+                <h2 class="retro" style="color: var(--accent); margin-bottom: 30px;">Certificate Verified</h2>
+
+                <div style="font-size: 60px; color: var(--accent); margin-bottom: 20px;">✓</div>
+
+                <p style="font-size: 1.2em;">This certificate is <strong>VALID</strong> and issued to:</p>
+                <h1 style="font-size: 2.5em; margin: 10px 0;">
+                    <%= cert.name %>
+                </h1>
+
+                <div
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left; margin-top: 40px; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 8px;">
+                    <div><strong>Course:</strong>
+                        <%= cert.course %>
+                    </div>
+                    <div><strong>Date Issued:</strong>
+                        <%= cert.date %>
+                    </div>
+                    <div><strong>Certificate ID:</strong>
+                        <%= cert.id %>
+                    </div>
+                    <div><strong>Status:</strong> <span style="text-transform: uppercase;">
+                            <%= cert.status %>
+                        </span></div>
+                    <% if(cert.score) { %>
+                        <div><strong>Score:</strong>
+                            <%= cert.score %>
+                        </div>
+                        <% } %>
+                            <% if(cert.position) { %>
+                                <div><strong>Position:</strong>
+                                    <%= cert.position %>
+                                </div>
+                                <% } %>
+                                    <% if(cert.expiry_date) { %>
+                                        <div style="<%= new Date(cert.expiry_date) < new Date() ? 'color:red' : '' %>">
+                                            <strong>Expiry:</strong>
+                                            <%= cert.expiry_date %>
+                                                <%= new Date(cert.expiry_date) < new Date() ? '(EXPIRED)' : '' %>
+                                        </div>
+                                        <% } %>
+                </div>
+
+                <div style="margin-top: 30px; font-size: 0.8em; color: #777; word-break: break-all;">
+                    <strong>Digital Signature:</strong><br>
+                    <%= cert.signature %>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <a href="/" class="btn-neon">Generate New Certificate</a>
+                </div>
+            </div>
+            <% } else { %>
+                <div class="glass-panel" style="padding: 40px; border: 2px solid red;">
+                    <h2 class="retro" style="color: red; margin-bottom: 30px;">Verification Failed</h2>
+                    <div style="font-size: 60px; color: red; margin-bottom: 20px;">✗</div>
+                    <p>The certificate ID you are looking for does not exist or has been revoked.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="/" class="btn-neon">Back to Home</a>
+                    </div>
+                </div>
+                <% } %>
+
+    </div>
+
+    <%- include('footer') %>

@@ -1,0 +1,36 @@
+<%- include('header') %>
+    <div class="container" style="justify-content: center; align-items: center; min-height: 80vh;">
+        <div class="form fade-in" style="max-width: 400px; width: 100%;">
+            <h2
+                style="color: var(--accent); text-align: center; margin-bottom: 2rem; font-family: var(--font-heading);">
+                <%= locals.title || 'Login' %>
+            </h2>
+
+            <% if (locals.error) { %>
+                <div style="color: #ff3333; text-align: center; margin-bottom: 1rem;">
+                    <%= error %>
+                </div>
+                <% } %>
+
+                    <form action="<%= locals.action || '/login' %>" method="POST"
+                        style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <label>Email (or Password for Admin)
+                            <input type="text" name="email" placeholder="Email" <%=locals.title==='Admin Login' ? ''
+                                : 'required' %>>
+                        </label>
+                        <label>Password
+                            <input type="password" name="password" required placeholder="********">
+                        </label>
+                        <button type="submit">Login</button>
+                    </form>
+
+                    <% if (locals.showRegister !==false) { %>
+                        <div style="text-align: center; margin-top: 1rem; font-size: 0.9rem;">
+                            <a href="/register" style="color: var(--text-muted); text-decoration: none;">Don't have an
+                                account? <span style="color: var(--accent);">Register</span></a>
+                        </div>
+                        <% } %>
+        </div>
+    </div>
+    </div>
+    <%- include('footer') %>

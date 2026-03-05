@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>E-Certificate Generator</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <nav
+        style="display: flex; justify-content: flex-end; padding: 1rem 2rem; gap: 1rem; position: absolute; width: 100%; box-sizing: border-box; z-index: 10;">
+        <a href="/" style="color: var(--text-muted); text-decoration: none; margin-right: auto;">Home</a>
+        <% if (locals.user) { %>
+            <span style="color: var(--accent);">Hello, <%= user.email.split('@')[0] %></span>
+            <a href="/logout" style="color: var(--text-muted); text-decoration: none;">Logout</a>
+            <% } else { %>
+                <a href="/login" style="color: var(--text-muted); text-decoration: none;">Login</a>
+                <a href="/register" style="color: var(--text-muted); text-decoration: none;">Register</a>
+                <% } %>
+    </nav>
+    <main class="container">

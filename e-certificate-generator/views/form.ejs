@@ -1,0 +1,243 @@
+<%- include('header') %>
+  <div id="balatro" data-is-rotate="false" data-mouse-interaction="true" data-pixel-filter="745" data-color1="#000000"
+    data-color2="#0f0f0f" data-color3="#39FF14"></div>
+  <h1 class="retro">E-ficate</h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('single')">Single Certificate</button>
+    <button class="tab-btn" onclick="openTab('bulk')">Bulk Generation</button>
+  </div>
+
+  <div class="split fade-in">
+    <!-- SINGLE MODE -->
+    <div id="single" class="tab-content active slide-in">
+      <form id="singleForm" action="/generate" method="post" enctype="multipart/form-data" class="form">
+        <input type="hidden" name="logoX" id="logoX" value="60" />
+        <input type="hidden" name="logoY" id="logoY" value="60" />
+
+        <label>Full name
+          <input type="text" name="name" id="name" placeholder="Recipient Name" required />
+        </label>
+        <label>Course / Event
+          <input type="text" name="course" id="course" placeholder="Course Name" required />
+        </label>
+        <div class="row">
+          <label>Date
+            <input type="date" name="date" id="date" />
+          </label>
+          <label>Expiry Date (Optional)
+            <input type="date" name="expiryDate" id="expiryDate" />
+          </label>
+          <label>Score
+            <input type="text" name="score" id="score" placeholder="e.g. 95/100" />
+          </label>
+        </div>
+        <div class="row">
+          <label>Position
+            <input type="text" name="position" id="position" placeholder="e.g. 1st Place" />
+          </label>
+          <label>Background
+            <select name="bgType" id="bgType">
+              <option value="plain">Plain</option>
+              <option value="stripes">Stripes</option>
+              <option value="grid">Grid</option>
+              <option value="gradient">Gradient</option>
+              <option value="circuit">Circuit</option>
+            </select>
+          </label>
+        </div>
+        <label>Custom Text (Optional)
+          <textarea name="customText" id="customText" rows="3" placeholder="Click to edit custom message..."></textarea>
+        </label>
+        <label>Logo
+          <input type="file" name="logo" id="logo" accept="image/*" />
+        </label>
+
+        <label style="flex-direction: row; align-items: center; gap: 10px; cursor: pointer;">
+          <input type="checkbox" name="needsApproval" value="true" />
+          <span>Request Admin Approval (Watermarked until approved)</span>
+        </label>
+
+        <div class="actions">
+          <button type="submit" formaction="/generate">Download PDF</button>
+          <button type="submit" formaction="/generate?format=png"
+            onclick="this.form.action='/generate'; this.form.target='_blank'; appendHidden(this.form, 'format', 'png');">Download
+            PNG</button>
+        </div>
+        <div class="actions secondary">
+          <button type="button" onclick="sendEmail()">Email Certificate</button>
+          <button type="button" onclick="saveDraft()">Save Draft</button>
+          <button type="button" onclick="loadDraft()">Load Draft</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- BULK MODE -->
+    <div id="bulk" class="tab-content" style="display:none;">
+      <form action="/generate-bulk" method="post" enctype="multipart/form-data" class="form">
+        <h3>Bulk Generation</h3>
+        <p>Upload a CSV or Excel file with columns: <code>Name</code>, <code>Course</code>, <code>Date</code>,
+          <code>Score</code>, <code>Position</code>, <code>Email</code>.
+        </p>
+
+        <label>CSV / Excel File
+          <input type="file" name="csvFile" accept=".csv, .xlsx, .xls" required />
+        </label>
+
+        <label>Default Course Name (Fallback)
+          <input type="text" name="course" placeholder="Course Name" />
+        </label>
+
+        <label>Default Date (Fallback)
+          <input type="date" name="date" />
+        </label>
+
+        <label>Logo
+          <input type="file" name="logo" accept="image/*" />
+        </label>
+
+        <div class="actions">
+          <button type="submit">Generate ZIP</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="preview-area">
+      <h3>Live Preview</h3>
+      <div id="certificate-preview" class="certificate-preview">
+        <div class="cert">
+          <div id="logo-preview" style="position:absolute; left:60px; top:60px;"></div>
+          <h1 class="blur-in">Certificate of Completion</h1>
+          <div id="preview-prose" class="presented">This certificate is proudly presented to</div>
+          <div id="preview-custom" class="custom-text" style="display:none;"></div>
+
+          <div id="preview-name" class="name">Your name</div>
+          <div id="preview-course" class="meta">For successfully completing <strong>Course name</strong></div>
+
+          <div id="preview-stats" class="stats"></div>
+
+          <div class="footer">
+            <div id="preview-date" class="meta">Date: --/--/----</div>
+            <div class="cert-id">ID: PREVIEW</div>
+          </div>
+          <div class="seal">Official</div>
+        </div>
+      </div>
+      <div style="margin-top:8px; text-align:center;">
+        <small style="color:#cfefcf">Drag logo to move • Preview updates live</small>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Email Modal -->
+  <dialog id="emailDialog">
+    <form method="dialog" class="form" style="min-width:300px;">
+      <h3>Send via Email</h3>
+      <label>Recipient Email
+        <input type="email" id="emailRecipient" placeholder="recipient@example.com" />
+      </label>
+      <div class="actions">
+        <button type="button" onclick="confirmSendEmail()">Send</button>
+        <button type="button" onclick="document.getElementById('emailDialog').close()">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/balatro.js"></script>
+  <script src="/js/preview.js"></script>
+  <script>
+    function openTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => {
+        el.style.display = 'none';
+        el.classList.remove('slide-in');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      const activeTab = document.getElementById(tabName);
+      activeTab.style.display = 'block';
+      // Trigger reflow to restart animation
+      void activeTab.offsetWidth;
+      activeTab.classList.add('slide-in');
+
+      event.target.classList.add('active');
+    }
+
+    function appendHidden(form, name, value) {
+      let input = form.querySelector(`input[name="${name}"]`);
+      if (!input) {
+        input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        form.appendChild(input);
+      }
+      input.value = value;
+    }
+
+    async function sendEmail() {
+      document.getElementById('emailDialog').showModal();
+    }
+
+    async function confirmSendEmail() {
+      const email = document.getElementById('emailRecipient').value;
+      if (!email) return alert('Email required');
+
+      const form = document.getElementById('singleForm');
+      const formData = new FormData(form);
+      formData.append('email', email);
+
+      const btn = event.target;
+      const oldText = btn.innerText;
+      btn.innerText = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/send-email', {
+          method: 'POST',
+          body: formData
+        });
+        const result = await res.json();
+        alert(result.message);
+        document.getElementById('emailDialog').close();
+      } catch (e) {
+        alert('Failed to send email');
+      } finally {
+        btn.innerText = oldText;
+        btn.disabled = false;
+      }
+    }
+
+    // Save/Load Draft
+    function saveDraft() {
+      const data = {
+        name: document.getElementById('name').value,
+        course: document.getElementById('course').value,
+        date: document.getElementById('date').value,
+        score: document.getElementById('score').value,
+        position: document.getElementById('position').value,
+        customText: document.getElementById('customText').value
+      };
+      localStorage.setItem('certDraft', JSON.stringify(data));
+      alert('Draft saved!');
+    }
+
+    function loadDraft() {
+      const data = JSON.parse(localStorage.getItem('certDraft'));
+      if (data) {
+        if (data.name) document.getElementById('name').value = data.name;
+        if (data.course) document.getElementById('course').value = data.course;
+        if (data.date) document.getElementById('date').value = data.date;
+        if (data.score) document.getElementById('score').value = data.score;
+        if (data.position) document.getElementById('position').value = data.position;
+        if (data.customText) document.getElementById('customText').value = data.customText;
+
+        // Trigger input events to update preview
+        document.querySelectorAll('input, textarea').forEach(input => {
+          input.dispatchEvent(new Event('input'));
+        });
+        alert('Draft loaded!');
+      } else {
+        alert('No draft found.');
+      }
+    }
+  </script>
+  <%- include('footer') %>

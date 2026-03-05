@@ -1,0 +1,411 @@
+:root {
+  --bg-primary: #000000;
+  --bg-secondary: #0f0f0f;
+  --accent: #39FF14;
+  --accent-glow: rgba(57, 255, 20, 0.6);
+  --text-main: #ffffff;
+  --text-muted: #b3b3b3;
+  --glass-bg: rgba(15, 15, 15, 0.7);
+  --glass-border: rgba(57, 255, 20, 0.3);
+  --font-heading: 'Press Start 2P', cursive;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+#balatro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  opacity: 0.8;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+h1.retro {
+  font-family: var(--font-heading);
+  color: var(--accent);
+  text-transform: uppercase;
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 10px var(--accent-glow);
+  animation: flicker 2s infinite alternate;
+}
+
+.split {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.form,
+.preview-area {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 2rem;
+  flex: 1;
+  min-width: 300px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  animation: slideUp 0.8s ease-out;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form>label,
+.form>.row,
+.form>.actions {
+  opacity: 0;
+  animation: slideInRight 0.5s ease-out forwards;
+}
+
+.form>label:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.form>label:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.form>.row:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.form>.row:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.form>label:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.form>label:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.form>label:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+.form>.actions {
+  animation-delay: 0.8s;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="file"],
+select {
+  background: var(--bg-secondary);
+  border: 1px solid #333;
+  color: var(--text-main);
+  padding: 0.8rem;
+  border-radius: 4px;
+  font-family: var(--font-body);
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+button {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  padding: 1rem 2rem;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.preview-area h3 {
+  font-family: var(--font-heading);
+  color: var(--accent);
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.certificate-preview {
+  background: #fff;
+  /* Certificate preview usually needs white background to emulate paper */
+  padding: 20px;
+  border-radius: 4px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  color: #000;
+  min-height: 400px;
+  transition: transform 0.3s ease;
+}
+
+.certificate-preview:hover {
+  transform: scale(1.02);
+}
+
+.cert {
+  text-align: center;
+  border: 10px double #444;
+  padding: 40px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background-image: radial-gradient(circle at center, #fff, #f0f0f0);
+}
+
+.cert h1 {
+  font-family: 'Great Vibes', cursive;
+  /* You might need to import this if not already */
+  font-size: 3rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.cert .presented {
+  font-size: 1.2rem;
+  color: #555;
+}
+
+.cert .name {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #000;
+  margin: 1rem 0;
+  border-bottom: 2px solid #ccc;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.cert .meta {
+  color: #666;
+  margin-top: 0.5rem;
+}
+
+small {
+  display: block;
+  font-size: 0.7rem;
+  text-align: center;
+  color: var(--text-muted) !important;
+  margin-top: 0.5rem;
+}
+
+/* Animations */
+@keyframes flicker {
+
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    text-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow);
+  }
+
+  20%,
+  24%,
+  55% {
+    text-shadow: none;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  }
+
+  50% {
+    transform: scale(1.005);
+    box-shadow: 0 0 25px rgba(57, 255, 20, 0.2);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.slide-in {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.certificate-preview {
+  /* ... existing styles ... */
+  animation: slideUp 1s ease-out 0.2s backwards, pulse 4s infinite ease-in-out;
+}
+
+button:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-2px) scale(1.02);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  transform: scale(1.01);
+  border-color: var(--accent);
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+@keyframes blurIn {
+  from {
+    filter: blur(10px);
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    filter: blur(0);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.blur-in {
+  animation: blurIn 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #32d612;
+}
+
+/* Login/Register Form Animations */
+.form h2 {
+  opacity: 0;
+  animation: slideInRight 0.5s ease-out forwards;
+  animation-delay: 0.1s;
+}
+
+.form form>label {
+  opacity: 0;
+  animation: slideInRight 0.5s ease-out forwards;
+}
+
+.form form>button {
+  opacity: 0;
+  animation: slideInRight 0.5s ease-out forwards;
+}
+
+/* Stagger delays for login/register inputs */
+.form form>label:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.form form>label:nth-child(2) {
+  animation-delay: 0.3s;
+}
+
+.form form>button:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* The "Don't have an account?" link container */
+.form>div {
+  opacity: 0;
+  animation: slideInRight 0.5s ease-out forwards;
+  animation-delay: 0.5s;
+}
